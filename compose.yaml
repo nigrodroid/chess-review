@@ -1,0 +1,19 @@
+name: chess review
+
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - .env
+    depends_on:
+      - database
+  database:
+    image: mongo:latest
+    volumes:
+      - chess review-database:/data/db
+    attach: false
+
+volumes:
+  chess review-database:
